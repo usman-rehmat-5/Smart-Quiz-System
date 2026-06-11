@@ -1,0 +1,78 @@
+{% set title = "Evaluate Attempt" %}
+{% set header_subtitle = "Review answers and publish result." %}
+{% extends "teacher/layout.html" %}
+
+{% block content %}
+<div class="space-y-6">
+  <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+    <h2 class="text-xl font-semibold text-slate-900">Evaluate Attempt</h2>
+    <p class="mt-1 text-sm text-slate-500">Student: {{ meta.student_name }} | Quiz: {{ meta.quiz_title }}</p>
+  </div>
+
+  <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+    <h3 class="text-lg font-semibold text-slate-900">Submitted Answers</h3>
+    <div class="mt-4 space-y-4">
+      {% for a in answers %}
+      <div class="rounded-xl border border-slate-200 p-4">
+        <p class="font-medium text-slate-900">{{ loop.index }}. {{ a.question_text }}</p>
+        <p class="mt-1 text-xs text-slate-500">Marks: {{ a.marks if a.marks else 1 }}</p>
+        {% if meta.quiz_type == 'subjective' %}
+        <p class="mt-2 text-sm text-slate-600">
+          Student response:
+          {% if a.subjective_answer %}
+            {{ a.subjective_answer }}
+          {% elif a.selected_option %}
+            {{ a.selected_option }}
+          {% else %}
+            Not answered
+          {% endif %}
+        </p>
+        {% else %}
+        <p class="mt-2 text-sm text-slate-600">
+          Student selected:
+          {% if a.selected_options %}
+            Option {{ a.selected_options|replace(',', ', Option ') }}
+          {% elif a.selected_option %}
+            Option {{ a.selected_option }}
+          {% else %}
+            Not answered
+          {% endif %}
+        </p>
+        <p class="text-sm text-slate-600">
+          Correct option:
+          {% if a.correct_options %}
+            Option {{ a.correct_options|replace(',', ', Option ') }}
+          {% else %}
+            Option {{ a.correct_option }}
+          {% endif %}
+        </p>
+        {% endif %}
+      </div>
+      {% else %}
+      <p class="text-sm text-slate-500">No saved answers found for this attempt.</p>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+    <form method="POST" class="space-y-4">
+      <div>
+        <label class="mb-1 block text-sm font-medium text-slate-700">Publish Score</label>
+        <input
+          type="number"
+          name="score"
+          min="0"
+          max="{{ meta.total_marks if meta.total_marks else answers|length }}"
+          value="{{ existing_result.score if existing_result else 0 }}"
+          class="w-full rounded-lg border border-slate-300 px-3 py-2"
+          required
+        >
+        <p class="mt-1 text-xs text-slate-500">Maximum marks: {{ meta.total_marks if meta.total_marks else answers|length }}</p>
+      </div>
+      <button type="submit" class="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700">
+        {% if existing_result %}Update Result{% else %}Publish Result{% endif %}
+      </button>
+    </form>
+  </div>
+</div>
+{% endblock %}

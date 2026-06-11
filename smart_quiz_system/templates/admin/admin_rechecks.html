@@ -1,0 +1,51 @@
+{% set title = "Rechecks" %}
+{% extends "admin/layout.html" %}
+
+{% block content %}
+<header class="mb-6">
+  <h1 class="text-2xl font-semibold text-blue-600">Recheck Requests</h1>
+  <p class="text-sm text-slate-500">Approve or reject student recheck requests</p>
+</header>
+
+<div class="mx-auto max-w-6xl rounded-2xl border bg-white p-6 shadow">
+  <table class="w-full border-collapse text-left text-sm">
+    <thead class="bg-slate-100 text-slate-700">
+      <tr>
+        <th class="p-3">Student</th>
+        <th class="p-3">Quiz</th>
+        <th class="p-3">Reason</th>
+        <th class="p-3">Status</th>
+        <th class="p-3">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% if requests %}
+      {% for r in requests %}
+      <tr class="border-b hover:bg-slate-50">
+        <td class="p-3">{{ r.fullname }}</td>
+        <td class="p-3">{{ r.title }}</td>
+        <td class="p-3">{{ r.reason }}</td>
+        <td class="p-3">
+          {% if r.status in ['pending'] %}
+          <span class="rounded bg-yellow-100 px-2 py-1 text-xs text-yellow-700">Pending</span>
+          {% elif r.status in ['accepted','approved'] %}
+          <span class="rounded bg-emerald-100 px-2 py-1 text-xs text-emerald-700">Approved</span>
+          {% else %}
+          <span class="rounded bg-rose-100 px-2 py-1 text-xs text-rose-700">Rejected</span>
+          {% endif %}
+        </td>
+        <td class="space-x-3 p-3">
+          <a href="{{ url_for('admin_bp.approve_recheck', req_id=r.id) }}" class="text-green-600 hover:underline">Approve</a>
+          <a href="{{ url_for('admin_bp.reject_recheck', req_id=r.id) }}" class="text-red-600 hover:underline">Reject</a>
+        </td>
+      </tr>
+      {% endfor %}
+      {% else %}
+      <tr>
+        <td colspan="5" class="p-4 text-center text-slate-500">No recheck requests</td>
+      </tr>
+      {% endif %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

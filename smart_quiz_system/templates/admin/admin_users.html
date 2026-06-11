@@ -1,0 +1,54 @@
+{% set title = "Users" %}
+{% extends "admin/layout.html" %}
+
+{% block content %}
+<div class="flex justify-between items-center mb-6">
+    <h1 class="text-3xl font-bold">👥 Manage Users</h1>
+    <a href="{{ url_for('admin_bp.add_user') }}" 
+       class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
+       ➕ Add User
+    </a>
+</div>
+
+<div class="overflow-x-auto bg-white rounded-xl shadow border">
+    <table class="min-w-full text-left">
+        <thead class="bg-blue-600 text-white">
+            <tr>
+                <th class="p-3">Name</th>
+                <th class="p-3">Email</th>
+                <th class="p-3">Role</th>
+                <th class="p-3">Status</th>
+                <th class="p-3">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for user in users %}
+            <tr class="border-b hover:bg-slate-50">
+                <td class="p-3">{{ user.fullname }}</td>
+                <td class="p-3">{{ user.email }}</td>
+                <td class="p-3">{{ user.role }}</td>
+                <td class="p-3">
+                    {% if user.status == 'active' %}
+                        <span class="text-green-600 font-medium">Active</span>
+                    {% else %}
+                        <span class="text-red-600 font-medium">Blocked</span>
+                    {% endif %}
+                </td>
+                <td class="p-3 space-x-2">
+                    <a href="{{ url_for('admin_bp.edit_user', user_id=user.id) }}" class="text-blue-600 hover:underline">Edit</a>
+                    <a href="{{ url_for('admin_bp.delete_user', user_id=user.id) }}" 
+                       class="text-red-600 hover:underline"
+                       onclick="return confirm('Are you sure you want to remove this user?');">
+                       Delete
+                    </a>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5" class="text-center p-4 text-slate-500">No users found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

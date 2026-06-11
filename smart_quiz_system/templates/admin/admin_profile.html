@@ -1,0 +1,67 @@
+{% extends "admin/layout.html" %}
+{% block title %}Admin Profile{% endblock %}
+
+{% block content %}
+<div class="mx-auto max-w-4xl">
+  <header class="mb-6">
+    <h1 class="text-2xl font-semibold text-blue-700">Admin Profile</h1>
+    <p class="text-sm text-slate-500">Manage your basic account details</p>
+  </header>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <div class="space-y-2 mb-6">
+      {% for category, message in messages %}
+      <div class="px-4 py-2 rounded-lg text-sm border {% if category == 'error' %}bg-rose-50 text-rose-700 border-rose-200{% else %}bg-emerald-50 text-emerald-700 border-emerald-200{% endif %}">
+        {{ message }}
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  {% endwith %}
+
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <section class="lg:col-span-1 bg-gradient-to-br from-blue-600 to-cyan-500 text-white rounded-2xl p-6 shadow-sm">
+      <div class="h-16 w-16 rounded-full bg-white/20 flex items-center justify-center text-2xl font-bold mb-4">
+        {{ (user.fullname or 'A')[0] | upper }}
+      </div>
+      <h2 class="text-lg font-semibold">{{ user.fullname }}</h2>
+      <p class="text-sm text-blue-100 break-all">{{ user.email }}</p>
+      <div class="mt-5 inline-flex rounded-full bg-white/20 px-3 py-1 text-xs tracking-wide">Administrator</div>
+    </section>
+
+    <section class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+      <h3 class="text-lg font-semibold text-slate-800 mb-4">Edit Profile</h3>
+      <form method="POST" action="{{ url_for('admin_bp.profile') }}" class="space-y-4">
+        <div>
+          <label class="block text-sm font-medium text-slate-600 mb-1">Full Name</label>
+          <input
+            name="fullname"
+            type="text"
+            value="{{ user.fullname }}"
+            class="w-full rounded-xl border border-slate-300 px-3 py-2.5 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+            required
+          >
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-slate-600 mb-1">Email</label>
+          <input
+            name="email"
+            type="email"
+            value="{{ user.email }}"
+            class="w-full rounded-xl border border-slate-300 px-3 py-2.5 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+            required
+          >
+        </div>
+
+        <div class="pt-2 flex flex-wrap gap-3">
+          <button class="px-4 py-2.5 bg-blue-600 text-white rounded-xl font-medium hover:bg-blue-700">Save Changes</button>
+          <a href="{{ url_for('admin_bp.dashboard') }}" class="px-4 py-2.5 bg-slate-100 text-slate-800 rounded-xl font-medium hover:bg-slate-200">Back to Dashboard</a>
+        </div>
+      </form>
+    </section>
+  </div>
+</div>
+{% endblock %}
+

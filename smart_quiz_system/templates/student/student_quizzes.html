@@ -1,0 +1,89 @@
+{% set title = "Available Quizzes" %}
+{% extends "student/layout.html" %}
+
+{% block content %}
+
+<h1 class="text-2xl font-semibold mb-1">📝 My Quizzes</h1>
+<p class="text-sm text-slate-500 mb-6">View and start your assigned quizzes</p>
+
+<!-- Search + Filter -->
+<div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
+
+    <input 
+        type="text"
+        id="searchInput"
+        placeholder="🔍 Search quiz..."
+        class="px-4 py-2 border rounded-lg w-full md:w-1/3 focus:ring-2 focus:ring-blue-500"
+    >
+
+    <select id="filterType" class="px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500">
+        <option value="">Filter by Type</option>
+        <option value="academic">Academic</option>
+        <option value="entrance">Entrance</option>
+    </select>
+
+</div>
+
+<script>
+    const searchInput = document.getElementById('searchInput');
+    const filterType = document.getElementById('filterType');
+    const quizRows = document.querySelectorAll('tbody tr');
+
+    function filterQuizzes() {
+        const query = searchInput.value.toLowerCase();
+        const type = filterType.value.toLowerCase();
+        quizRows.forEach(row => {
+            const title = row.querySelector('td:first-child')?.textContent?.toLowerCase() || '';
+            const rowType = row.querySelector('td:nth-child(2)')?.textContent?.trim().toLowerCase() || '';
+            const matchesSearch = title.includes(query);
+            const matchesType = !type || rowType === type;
+            row.style.display = matchesSearch && matchesType ? '' : 'none';
+        });
+    }
+
+    searchInput.addEventListener('input', filterQuizzes);
+    filterType.addEventListener('change', filterQuizzes);
+</script>
+
+<!-- Table -->
+<div class="bg-white p-6 border rounded-2xl shadow-sm overflow-x-auto">
+
+    <table class="min-w-full text-left">
+        <thead class="text-sm text-slate-500 border-b">
+            <tr>
+                <th class="p-3">📝 Quiz Title</th>
+                <th class="p-3">📌 Type</th>
+                <th class="p-3">⏳ Time Limit</th>
+                <th class="p-3 text-center">▶️ Action</th>
+            </tr>
+        </thead>
+
+        <tbody class="divide-y">
+
+            {% for q in quizzes %}
+            <tr class="hover:bg-slate-50">
+                <td class="p-3 font-medium">{{ q.title }}</td>
+                <td class="p-3 capitalize">{{ q.quiz_type }}</td>
+                <td class="p-3">{{ q.time_limit }} min</td>
+                <td class="p-3 text-center">
+                    <a href="/student/quiz/{{ q.id }}/start"
+                       class="text-blue-600 text-sm hover:underline">
+                       🚀 Start
+                    </a>
+                </td>
+            </tr>
+
+            {% else %}
+            <tr>
+                <td colspan="4" class="p-6 text-center text-slate-500">
+                    😴 No quizzes available.
+                </td>
+            </tr>
+            {% endfor %}
+
+        </tbody>
+    </table>
+
+</div>
+
+{% endblock %}

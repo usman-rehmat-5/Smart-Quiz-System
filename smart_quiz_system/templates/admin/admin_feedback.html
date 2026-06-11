@@ -1,0 +1,26 @@
+{% set title = "Feedback" %}
+{% extends "admin/layout.html" %}
+
+{% block content %}
+<header class="mb-6">
+  <h1 class="text-xl font-semibold text-blue-600">Feedback Inbox</h1>
+  <p class="text-sm text-slate-500">Messages from students and teachers</p>
+</header>
+
+<section class="max-w-5xl space-y-4 rounded-2xl border bg-white p-6 shadow-sm">
+  <ul class="space-y-3">
+    {% for f in feedbacks %}
+    <li class="rounded-xl border p-4 hover:bg-slate-50">
+      <div class="flex items-center justify-between">
+        <div class="font-semibold text-slate-800">{{ f.fullname }}</div>
+        <span class="rounded-full bg-slate-100 px-2 py-1 text-xs font-semibold uppercase text-slate-700">{{ f.role }}</span>
+      </div>
+      <div class="mt-1 text-xs text-slate-500">{{ f.created_at }}</div>
+      <p class="mt-2 text-sm text-slate-800">{{ f.message }}</p>
+    </li>
+    {% else %}
+    <li class="p-4 text-center text-slate-500">No feedback received yet.</li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% set title = "Quiz Results" %}
+{% set header_subtitle = "Review student performance across your quizzes." %}
+{% extends "teacher/layout.html" %}
+
+{% block content %}
+<div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+  <div class="flex items-center justify-between mb-4">
+    <h2 class="text-xl font-semibold text-slate-900">Quiz Results</h2>
+    <a href="{{ url_for('teacher_bp.teacher_manage_quizzes') }}" class="text-sm text-blue-600 hover:underline">Manage Quizzes</a>
+  </div>
+
+  <div class="overflow-x-auto">
+    <table class="min-w-full text-sm">
+      <thead class="bg-slate-100 text-slate-600">
+        <tr>
+          <th class="px-4 py-3 text-left font-semibold">Student</th>
+          <th class="px-4 py-3 text-left font-semibold">Quiz</th>
+          <th class="px-4 py-3 text-left font-semibold">Score</th>
+          <th class="px-4 py-3 text-left font-semibold">Percentage</th>
+          <th class="px-4 py-3 text-left font-semibold">Status</th>
+          <th class="px-4 py-3 text-left font-semibold">Submitted</th>
+          <th class="px-4 py-3 text-left font-semibold">Action</th>
+        </tr>
+      </thead>
+
+      <tbody class="divide-y divide-slate-100">
+        {% for r in results %}
+        {% set pct = ((r.score / r.total_marks) * 100) if r.total_marks else 0 %}
+        <tr class="hover:bg-slate-50">
+          <td class="px-4 py-3">{{ r.student_name }}</td>
+          <td class="px-4 py-3 font-medium text-slate-900">{{ r.quiz_title }}</td>
+          <td class="px-4 py-3">{{ r.score }} / {{ r.total_marks }}</td>
+          <td class="px-4 py-3">{{ pct|round(2) }}%</td>
+          <td class="px-4 py-3">
+            {% if pct >= 50 %}
+            <span class="rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-semibold text-emerald-700">Pass</span>
+            {% else %}
+            <span class="rounded-full bg-rose-100 px-2.5 py-1 text-xs font-semibold text-rose-700">Fail</span>
+            {% endif %}
+          </td>
+          <td class="px-4 py-3 text-slate-600">{{ r.taken_on }}</td>
+          <td class="px-4 py-3">
+            <a href="{{ url_for('teacher_bp.teacher_quiz_attempts', quiz_id=r.quiz_id) }}" class="text-blue-600 hover:underline">View Attempts</a>
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="7" class="px-4 py-8 text-center text-slate-500">No results found yet.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

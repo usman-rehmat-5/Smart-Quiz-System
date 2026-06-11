@@ -1,0 +1,75 @@
+{% set title = "Quiz Instructions" %}
+{% extends "student/layout.html" %}
+
+{% block content %}
+
+<div class="max-w-3xl mx-auto">
+
+    <h1 class="text-2xl font-bold text-blue-600 mb-2">🚀 Quiz Instructions</h1>
+    <p class="text-slate-600 mb-6">
+        Please read the instructions carefully before starting the quiz.
+    </p>
+
+    <div class="bg-white p-8 rounded-2xl shadow border">
+
+        <h2 class="text-xl font-bold mb-4">{{ quiz.title }}</h2>
+
+        <ul class="space-y-3 text-slate-700">
+            <li>✔ <strong>Quiz Title:</strong> {{ quiz.title }}</li>
+            <li>✔ <strong>Description:</strong> {{ quiz.description }}</li>
+            <li>✔ <strong>Total Marks:</strong> {{ quiz.total_marks }}</li>
+            <li>✔ <strong>Time Limit:</strong> {{ quiz.time_limit }} minutes</li>
+            <li>✔ <strong>Total Questions:</strong> {{ total_questions }}</li>
+            <li>✔ <strong>Type:</strong> <span class="capitalize">{{ quiz.quiz_type }}</span></li>
+            <li>✔ Only one correct answer per question.</li>
+            <li>✔ Do NOT refresh or close the window during the quiz.</li>
+        </ul>
+
+        <div class="mt-8 text-center">
+            <a href="/student/quiz/{{ quiz.id }}/attempt"
+               class="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+                Start Quiz 🚀
+            </a>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
+
+<!-- <!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>🚀 Start Quiz • Smart Quiz System</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-slate-50 text-slate-800">
+
+  <div class="max-w-3xl mx-auto mt-16 bg-white p-8 rounded-2xl shadow">
+    <h1 class="text-2xl font-bold text-blue-600">🚀 Quiz Instructions</h1>
+
+    <p class="mt-2 text-slate-600">
+      Please read the instructions carefully before starting the quiz.
+    </p>
+
+    <div class="mt-6 space-y-3 text-slate-700">
+      <p>✔ Quiz Title: <strong>{{ quiz.title }}</strong></p>
+      <p>✔ Time Limit: <strong>{{ quiz.time_limit }} minutes</strong></p>
+      <p>✔ Total Questions: <strong>{{ total_questions }}</strong></p>
+      <p>✔ Type: <strong class="capitalize">{{ quiz.quiz_type }}</strong></p>
+    </div>
+
+    <form action="{{ url_for('student_bp.take_quiz', quiz_id=quiz.id) }}" class="mt-8 text-center">
+      <button class="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+        Start Quiz 🚀
+      </button>
+    </form>
+
+  </div>
+
+</body>
+</html> -->
+

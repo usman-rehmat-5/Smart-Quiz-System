@@ -1,0 +1,12 @@
+.student-card {
+    background: #ecfdf5;               /* Soft green background */
+    border: 1px solid #66bb6a;         /* Light green border */
+    border-left: 4px solid #10b981;    /* Dark green accent */
+    border-radius: 12px;
+    padding: 16px;
+}
+
+.student-title {
+    color: #059669;
+    font-weight: 600;
+}

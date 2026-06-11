@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>{{ title }} | Student Panel</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 text-slate-800 antialiased">
+  <div class="min-h-screen lg:flex">
+    {% set ep = request.endpoint or '' %}
+
+    <aside class="w-full border-b border-slate-200 bg-white lg:min-h-screen lg:w-72 lg:border-b-0 lg:border-r">
+      <div class="px-6 py-5">
+        <a href="{{ url_for('student_bp.student_dashboard') }}" class="flex items-center gap-3">
+          <div class="flex h-10 w-10 items-center justify-center rounded-md bg-gradient-to-br from-blue-600 to-indigo-600 text-sm font-bold text-white">SQ</div>
+          <div>
+            <div class="text-lg font-bold text-slate-900">Smart Quiz</div>
+            <div class="text-xs text-slate-500">Student Panel</div>
+          </div>
+        </a>
+      </div>
+
+      <nav class="px-4 pb-4 lg:pb-0 space-y-2">
+        <a href="{{ url_for('student_bp.student_dashboard') }}" class="block rounded-lg px-3 py-2 text-sm font-medium {{ 'bg-blue-50 text-blue-700' if ep == 'student_bp.student_dashboard' else 'text-slate-700 hover:bg-slate-100' }}">Dashboard</a>
+        <a href="{{ url_for('student_bp.student_profile') }}" class="block rounded-lg px-3 py-2 text-sm font-medium {{ 'bg-blue-50 text-blue-700' if ep == 'student_bp.student_profile' else 'text-slate-700 hover:bg-slate-100' }}">My Profile</a>
+        <a href="{{ url_for('student_bp.quizzes') }}" class="block rounded-lg px-3 py-2 text-sm font-medium {{ 'bg-blue-50 text-blue-700' if ep == 'student_bp.quizzes' else 'text-slate-700 hover:bg-slate-100' }}">My Quizzes</a>
+        <a href="{{ url_for('student_bp.attempt_list') }}" class="block rounded-lg px-3 py-2 text-sm font-medium {{ 'bg-blue-50 text-blue-700' if ep == 'student_bp.attempt_list' else 'text-slate-700 hover:bg-slate-100' }}">My Attempts</a>
+        <a href="{{ url_for('student_bp.results') }}" class="block rounded-lg px-3 py-2 text-sm font-medium {{ 'bg-blue-50 text-blue-700' if ep == 'student_bp.results' else 'text-slate-700 hover:bg-slate-100' }}">My Results</a>
+        <a href="{{ url_for('student_bp.student_feedback') }}" class="block rounded-lg px-3 py-2 text-sm font-medium {{ 'bg-blue-50 text-blue-700' if ep == 'student_bp.student_feedback' else 'text-slate-700 hover:bg-slate-100' }}">Feedback / Recheck</a>
+      </nav>
+
+      <div class="px-4 pb-6 lg:mt-auto lg:pt-8">
+        <a href="{{ url_for('auth_bp.logout') }}" class="block rounded-lg px-3 py-2 text-sm font-medium text-rose-600 hover:bg-rose-50">Logout</a>
+      </div>
+    </aside>
+
+    <main class="flex-1 min-h-screen flex flex-col">
+      <header class="border-b border-slate-200 bg-white">
+        <div class="h-1 w-full bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-500"></div>
+        <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+          <div>
+            <h1 class="text-xl font-semibold text-slate-900">{{ title }}</h1>
+            <p class="text-sm text-slate-500">Welcome, {{ session.get('name') }}</p>
+          </div>
+          <a href="{{ url_for('student_bp.quizzes') }}" class="inline-flex items-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700">Take Quiz</a>
+        </div>
+      </header>
+
+      <section class="mx-auto max-w-7xl px-6 py-8 flex-1 w-full">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            <div class="mb-5 space-y-2">
+              {% for category, message in messages %}
+                <div class="rounded-lg border px-4 py-3 text-sm {{ 'border-emerald-200 bg-emerald-50 text-emerald-800' if category in ['success', 'ok'] else 'border-rose-200 bg-rose-50 text-rose-800' if category in ['error', 'danger'] else 'border-slate-200 bg-slate-50 text-slate-700' }}">
+                  {{ message }}
+                </div>
+              {% endfor %}
+            </div>
+          {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+      </section>
+
+      <footer class="border-t border-slate-200 bg-white">
+        <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 text-xs text-slate-500">
+          <p>Smart Quiz Student Panel</p>
+          <p>Attempt each published quiz once.</p>
+        </div>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

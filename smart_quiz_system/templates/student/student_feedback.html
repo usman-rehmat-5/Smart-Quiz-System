@@ -1,0 +1,65 @@
+{% set title = "Feedback & Recheck" %}
+{% extends "student/layout.html" %}
+
+{% block content %}
+<h1 class="mb-6 text-2xl font-semibold">Feedback & Recheck</h1>
+
+<div class="space-y-8">
+  <div class="rounded-2xl border bg-white p-6 shadow">
+    <h2 class="mb-4 text-lg font-semibold">Submit Feedback</h2>
+    <form method="POST" action="{{ url_for('student_bp.student_feedback') }}" class="space-y-4">
+      <select name="category" class="w-full rounded-xl border p-3" required>
+        <option value="general">General Feedback</option>
+        <option value="quiz_issue">Quiz Issue</option>
+        <option value="ui_bug">UI / Technical Bug</option>
+        <option value="suggestion">Suggestion</option>
+      </select>
+      <textarea name="message" class="w-full rounded-xl border p-4" rows="4" placeholder="Write your feedback..." required></textarea>
+      <button class="rounded-xl bg-blue-600 px-6 py-3 text-white hover:bg-blue-700">Submit Feedback</button>
+    </form>
+  </div>
+
+  <div class="rounded-2xl border bg-white p-6 shadow">
+    <h2 class="mb-4 text-lg font-semibold">Request Recheck</h2>
+    <form method="POST" action="{{ url_for('student_bp.student_recheck') }}" class="space-y-4">
+      <select name="recheck_target" required class="w-full rounded-xl border p-3">
+        <option value="teacher">Send to Teacher</option>
+        <option value="admin">Send to Admin</option>
+      </select>
+      <select name="attempt_id" required class="w-full rounded-xl border p-3">
+        <option value="">Select Attempt</option>
+        {% for a in attempts %}
+        <option value="{{ a.id }}">{{ a.quiz_title }} (Score: {{ a.score }})</option>
+        {% endfor %}
+      </select>
+      <textarea name="reason" rows="4" required placeholder="Explain why you need a recheck..." class="w-full rounded-xl border p-4"></textarea>
+      <button class="rounded-xl bg-indigo-600 px-6 py-3 text-white hover:bg-indigo-700">Submit Recheck Request</button>
+    </form>
+  </div>
+
+  <div class="rounded-2xl border bg-white p-6 shadow">
+    <h2 class="mb-4 text-lg font-semibold">History</h2>
+    <div class="space-y-4">
+      {% for r in records %}
+      <div class="rounded-xl border p-4 hover:bg-slate-50">
+        <div class="text-xs text-slate-500">{{ r.type|capitalize }} • {{ r.created_at }}</div>
+        <p class="mt-1 text-sm">{{ r.message }}</p>
+        {% if r.status %}
+        <div class="mt-2">
+          {% if r.status in ['pending'] %}
+          <span class="rounded bg-yellow-100 px-2 py-1 text-xs text-yellow-700">Pending</span>
+          {% elif r.status in ['accepted','approved'] %}
+          <span class="rounded bg-emerald-100 px-2 py-1 text-xs text-emerald-700">Approved</span>
+          {% else %}
+          <span class="rounded bg-rose-100 px-2 py-1 text-xs text-rose-700">Rejected</span>
+          {% endif %}
+        </div>
+        {% endif %}
+      </div>
+      {% else %}
+      <p class="text-center text-slate-500">No feedback or recheck history found.</p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

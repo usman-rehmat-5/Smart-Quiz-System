@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Admin Panel{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 flex min-h-screen">
+    <aside class="w-72 bg-white border-r border-slate-200 shadow-sm flex flex-col">
+        <div class="px-6 py-5">
+            <a href="{{ url_for('admin_bp.dashboard') }}" class="flex items-center gap-3">
+                <div class="h-10 w-10 rounded-md bg-blue-600 flex items-center justify-center text-white text-xl">A</div>
+                <div>
+                    <div class="text-lg font-bold">Smart Quiz</div>
+                    <div class="text-xs text-slate-500">Administrator</div>
+                </div>
+            </a>
+        </div>
+
+        <nav class="mt-6 px-4 flex-1 space-y-1">
+            <a href="{{ url_for('admin_bp.dashboard') }}" class="block px-3 py-2 rounded-lg hover:bg-slate-100 {% if request.endpoint=='admin_bp.dashboard' %}bg-blue-50 text-blue-700 font-medium{% endif %}">Dashboard</a>
+            <a href="{{ url_for('admin_bp.profile') }}" class="block px-3 py-2 rounded-lg hover:bg-slate-100 {% if request.endpoint=='admin_bp.profile' %}bg-blue-50 text-blue-700 font-medium{% endif %}">Profile</a>
+            <a href="{{ url_for('admin_bp.users') }}" class="block px-3 py-2 rounded-lg hover:bg-slate-100">Manage Users</a>
+            <a href="{{ url_for('admin_bp.departments') }}" class="block px-3 py-2 rounded-lg hover:bg-slate-100">Departments</a>
+            <a href="{{ url_for('admin_bp.rechecks') }}" class="block px-3 py-2 rounded-lg hover:bg-slate-100">Recheck Requests</a>
+            <a href="{{ url_for('admin_bp.feedback') }}" class="block px-3 py-2 rounded-lg hover:bg-slate-100">Feedback</a>
+            <a href="{{ url_for('admin_bp.reports') }}" class="block px-3 py-2 rounded-lg hover:bg-slate-100">Reports</a>
+            <a href="{{ url_for('admin_bp.login_logs') }}" class="block px-3 py-2 rounded-lg hover:bg-slate-100">Login Logs</a>
+        </nav>
+
+        <div class="mt-auto px-4 py-6">
+            <a href="{{ url_for('auth_bp.logout') }}" class="block text-sm text-red-600 hover:underline">Logout</a>
+        </div>
+    </aside>
+
+    <main class="flex-1 min-h-screen flex flex-col">
+        <header class="border-b border-slate-200 bg-white">
+            <div class="h-1 w-full bg-gradient-to-r from-blue-600 via-cyan-500 to-emerald-500"></div>
+            <div class="mx-auto flex max-w-7xl items-center justify-between px-8 py-4">
+                <div>
+                    <h1 class="text-xl font-semibold text-slate-900">Admin Control Center</h1>
+                    <p class="text-sm text-slate-500">Monitor users, reports, and platform health.</p>
+                </div>
+                <a href="{{ url_for('admin_bp.dashboard') }}" class="inline-flex items-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700">Go to Dashboard</a>
+            </div>
+        </header>
+
+        <section class="flex-1 p-8">
+            {% block content %}{% endblock %}
+        </section>
+
+        <footer class="border-t border-slate-200 bg-white">
+            <div class="mx-auto flex max-w-7xl items-center justify-between px-8 py-4 text-xs text-slate-500">
+                <p>Smart Quiz Admin Panel</p>
+                <p>Secure administration and reporting.</p>
+            </div>
+        </footer>
+    </main>
+</body>
+</html>
+
+
+

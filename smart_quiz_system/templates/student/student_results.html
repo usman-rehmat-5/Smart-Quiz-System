@@ -1,0 +1,41 @@
+{% set title = "My Results" %}
+{% extends "student/layout.html" %}
+
+{% block content %}
+<div class="max-w-5xl mx-auto">
+  <h1 class="text-2xl font-semibold text-slate-900">My Results</h1>
+  <p class="mt-1 text-sm text-slate-500">All submitted quiz scores</p>
+
+  <div class="mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+    <div class="overflow-x-auto">
+      <table class="min-w-full text-sm">
+        <thead class="bg-slate-100 text-slate-600">
+          <tr>
+            <th class="px-5 py-3 text-left font-semibold">Quiz</th>
+            <th class="px-5 py-3 text-left font-semibold">Score</th>
+            <th class="px-5 py-3 text-left font-semibold">Percentage</th>
+            <th class="px-5 py-3 text-left font-semibold">Taken On</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          {% for r in results %}
+          {% set pct = ((r.score / r.total_marks) * 100) if r.total_marks else 0 %}
+          <tr>
+            <td class="px-5 py-4 font-medium text-slate-900">{{ r.title }}</td>
+            <td class="px-5 py-4 text-slate-700">{{ r.score }} / {{ r.total_marks }}</td>
+            <td class="px-5 py-4 {% if pct >= 50 %}text-emerald-700{% else %}text-rose-700{% endif %}">
+              {{ pct|round(2) }}%
+            </td>
+            <td class="px-5 py-4 text-slate-600">{{ r.taken_on }}</td>
+          </tr>
+          {% else %}
+          <tr>
+            <td colspan="4" class="px-5 py-8 text-center text-slate-500">No results found yet.</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

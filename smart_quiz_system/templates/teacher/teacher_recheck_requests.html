@@ -1,0 +1,56 @@
+{% set title = "Recheck Requests" %}
+{% set header_subtitle = "Requests sent to you by students for re-evaluation." %}
+{% extends "teacher/layout.html" %}
+
+{% block content %}
+<div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+  <div class="mb-4">
+    <h2 class="text-xl font-semibold text-slate-900">Recheck Requests (Teacher)</h2>
+    <p class="text-sm text-slate-500">Only requests for quizzes created by you are shown.</p>
+  </div>
+
+  <div class="overflow-x-auto">
+    <table class="min-w-full text-sm">
+      <thead class="bg-slate-100 text-slate-600">
+        <tr>
+          <th class="px-4 py-3 text-left font-semibold">Student</th>
+          <th class="px-4 py-3 text-left font-semibold">Quiz</th>
+          <th class="px-4 py-3 text-left font-semibold">Reason</th>
+          <th class="px-4 py-3 text-left font-semibold">Status</th>
+          <th class="px-4 py-3 text-left font-semibold">Date</th>
+          <th class="px-4 py-3 text-left font-semibold">Actions</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-100">
+        {% for r in requests %}
+        <tr class="hover:bg-slate-50">
+          <td class="px-4 py-3">{{ r.student_name }}</td>
+          <td class="px-4 py-3">{{ r.quiz_title }}</td>
+          <td class="px-4 py-3">{{ r.reason }}</td>
+          <td class="px-4 py-3">
+            {% if r.status in ['pending'] %}
+            <span class="rounded bg-yellow-100 px-2 py-1 text-xs text-yellow-700">Pending</span>
+            {% elif r.status in ['accepted','approved'] %}
+            <span class="rounded bg-emerald-100 px-2 py-1 text-xs text-emerald-700">Approved</span>
+            {% else %}
+            <span class="rounded bg-rose-100 px-2 py-1 text-xs text-rose-700">Rejected</span>
+            {% endif %}
+          </td>
+          <td class="px-4 py-3">{{ r.created_at }}</td>
+          <td class="px-4 py-3">
+            <div class="flex gap-3">
+              <a href="{{ url_for('teacher_bp.teacher_approve_recheck', req_id=r.id) }}" class="text-green-600 hover:underline">Approve</a>
+              <a href="{{ url_for('teacher_bp.teacher_reject_recheck', req_id=r.id) }}" class="text-red-600 hover:underline">Reject</a>
+            </div>
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="6" class="px-4 py-8 text-center text-slate-500">No teacher recheck requests yet.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

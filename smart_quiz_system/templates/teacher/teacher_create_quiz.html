@@ -1,0 +1,319 @@
+{% extends 'teacher/layout.html' %}
+{% set title = "Create Quiz" %}
+{% set header_subtitle = "Create a quiz with better structure, faster." %}
+
+{% block content %}
+<div class="grid grid-cols-1 gap-6 xl:grid-cols-3">
+  <div class="xl:col-span-2">
+    <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-blue-700 via-cyan-700 to-teal-700 p-7 text-white shadow-xl">
+      <div class="absolute -right-10 -top-10 h-36 w-36 rounded-full bg-white/20 blur-2xl"></div>
+      <div class="absolute -left-8 -bottom-10 h-32 w-32 rounded-full bg-black/15 blur-2xl"></div>
+      <div class="relative">
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-white/80">Quiz Builder</p>
+        <h2 class="mt-2 text-3xl font-bold">Create a real classroom-ready quiz</h2>
+        <p class="mt-2 text-sm text-white/90">Fill in details once, then jump straight to adding questions.</p>
+      </div>
+    </div>
+
+    <form method="POST" action="{{ url_for('teacher_bp.teacher_create_quiz') }}" class="mt-6 space-y-5">
+      <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <h3 class="text-lg font-semibold text-slate-900">Basic Info</h3>
+        <p class="mt-1 text-sm text-slate-500">Use a clear title so students identify the quiz quickly.</p>
+
+        <div class="mt-4 space-y-4">
+          <div>
+            <label class="mb-1 block text-sm font-medium text-slate-700">Quiz Title</label>
+            <input id="quiz-title" name="title" type="text" placeholder="e.g. Midterm Quiz - Unit 3" class="w-full rounded-xl border border-slate-300 px-4 py-3 outline-none transition focus:border-cyan-500 focus:ring-2 focus:ring-cyan-200" required>
+          </div>
+          <div>
+            <label class="mb-1 block text-sm font-medium text-slate-700">Description</label>
+            <textarea id="quiz-description" name="description" rows="3" placeholder="Add short instructions for students..." class="w-full rounded-xl border border-slate-300 px-4 py-3 outline-none transition focus:border-cyan-500 focus:ring-2 focus:ring-cyan-200"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <h3 class="text-lg font-semibold text-slate-900">Academic Details</h3>
+        <p class="mt-1 text-sm text-slate-500">These details will appear in previous quiz records.</p>
+        <div class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
+          <div>
+            <label class="mb-1 block text-sm font-medium text-slate-700">Semester</label>
+            <input id="quiz-semester" name="semester" type="text" placeholder="e.g. 3rd Semester" class="w-full rounded-xl border border-slate-300 px-4 py-3 outline-none transition focus:border-cyan-500 focus:ring-2 focus:ring-cyan-200">
+          </div>
+          <div>
+            <label class="mb-1 block text-sm font-medium text-slate-700">Subject</label>
+            <input id="quiz-subject" name="subject" type="text" placeholder="e.g. Data Structures" class="w-full rounded-xl border border-slate-300 px-4 py-3 outline-none transition focus:border-cyan-500 focus:ring-2 focus:ring-cyan-200">
+          </div>
+        </div>
+      </div>
+
+      <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <h3 class="text-lg font-semibold text-slate-900">Quiz Settings</h3>
+        <p class="mt-1 text-sm text-slate-500">Set timing and marks. You can still edit these later.</p>
+
+        <div class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
+          <div>
+            <label class="mb-1 block text-sm font-medium text-slate-700">Quiz Type</label>
+            <select id="quiz-type" name="quiz_type" class="w-full rounded-xl border border-slate-300 px-4 py-3 outline-none transition focus:border-cyan-500 focus:ring-2 focus:ring-cyan-200" required>
+              <option value="academic">Academic</option>
+              <option value="entrance">Entrance</option>
+              <option value="subjective">Subjective</option>
+            </select>
+          </div>
+          <div>
+            <label class="mb-1 block text-sm font-medium text-slate-700">Time Limit (minutes)</label>
+            <input id="quiz-time" name="time_limit" type="number" min="1" placeholder="e.g. 30" class="w-full rounded-xl border border-slate-300 px-4 py-3 outline-none transition focus:border-cyan-500 focus:ring-2 focus:ring-cyan-200">
+          </div>
+          <div>
+            <label class="mb-1 block text-sm font-medium text-slate-700">Total Marks</label>
+            <input id="quiz-marks" name="total_marks" type="number" min="0" value="0" class="w-full rounded-xl border border-slate-300 px-4 py-3 outline-none transition focus:border-cyan-500 focus:ring-2 focus:ring-cyan-200">
+          </div>
+        </div>
+
+        <div class="mt-4 flex flex-wrap gap-2">
+          <button type="button" data-time="15" class="rounded-lg border border-cyan-200 bg-cyan-50 px-3 py-1.5 text-xs font-semibold text-cyan-700 hover:bg-cyan-100">15 min</button>
+          <button type="button" data-time="30" class="rounded-lg border border-cyan-200 bg-cyan-50 px-3 py-1.5 text-xs font-semibold text-cyan-700 hover:bg-cyan-100">30 min</button>
+          <button type="button" data-time="45" class="rounded-lg border border-cyan-200 bg-cyan-50 px-3 py-1.5 text-xs font-semibold text-cyan-700 hover:bg-cyan-100">45 min</button>
+          <button type="button" data-marks="25" class="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700 hover:bg-emerald-100">25 marks</button>
+          <button type="button" data-marks="50" class="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700 hover:bg-emerald-100">50 marks</button>
+          <button type="button" data-marks="100" class="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700 hover:bg-emerald-100">100 marks</button>
+        </div>
+      </div>
+
+      <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <h3 class="text-lg font-semibold text-slate-900">Add Questions (Optional)</h3>
+            <p class="mt-1 text-sm text-slate-500">You can create the quiz with questions directly from this page.</p>
+          </div>
+          <button id="add-question-block" type="button" class="rounded-lg border border-cyan-200 bg-cyan-50 px-3 py-2 text-xs font-semibold text-cyan-700 hover:bg-cyan-100">
+            + Add Another
+          </button>
+        </div>
+
+        <div id="question-builder-list" class="mt-4 space-y-4">
+          <div class="question-block rounded-xl border border-slate-200 bg-slate-50 p-4">
+            <div class="mb-3 flex items-center justify-between">
+              <p class="question-number text-sm font-semibold text-slate-800">Question 1</p>
+              <button type="button" class="remove-question hidden rounded-md border border-rose-200 bg-rose-50 px-2.5 py-1 text-xs font-semibold text-rose-700 hover:bg-rose-100">Remove</button>
+            </div>
+
+            <div class="space-y-3">
+              <div>
+                <label class="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-600">Question Text</label>
+                <textarea name="question_text[]" rows="2" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 outline-none transition focus:border-cyan-500 focus:ring-2 focus:ring-cyan-200" placeholder="Enter question text..."></textarea>
+              </div>
+              <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
+                <input type="text" name="option1[]" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 outline-none transition focus:border-cyan-500 focus:ring-2 focus:ring-cyan-200" placeholder="Option 1">
+                <input type="text" name="option2[]" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 outline-none transition focus:border-cyan-500 focus:ring-2 focus:ring-cyan-200" placeholder="Option 2">
+                <input type="text" name="option3[]" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 outline-none transition focus:border-cyan-500 focus:ring-2 focus:ring-cyan-200" placeholder="Option 3">
+                <input type="text" name="option4[]" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 outline-none transition focus:border-cyan-500 focus:ring-2 focus:ring-cyan-200" placeholder="Option 4">
+              </div>
+              <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
+                <div>
+                  <label class="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-600">Correct Option(s)</label>
+                  <div class="rounded-lg border border-slate-300 bg-white p-2 text-xs">
+                    <div class="grid grid-cols-2 gap-1">
+                      <label class="flex items-center gap-1"><input type="checkbox" class="correct-choice" value="1"> Option 1</label>
+                      <label class="flex items-center gap-1"><input type="checkbox" class="correct-choice" value="2"> Option 2</label>
+                      <label class="flex items-center gap-1"><input type="checkbox" class="correct-choice" value="3"> Option 3</label>
+                      <label class="flex items-center gap-1"><input type="checkbox" class="correct-choice" value="4"> Option 4</label>
+                    </div>
+                  </div>
+                  <input type="hidden" name="correct_options[]" class="correct-options-hidden" value="1">
+                </div>
+                <div>
+                  <label class="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-600">Question Marks</label>
+                  <input type="number" name="question_marks[]" min="1" value="1" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 outline-none transition focus:border-cyan-500 focus:ring-2 focus:ring-cyan-200">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-3">
+        <button class="rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700">Create Quiz</button>
+        <a href="{{ url_for('teacher_bp.teacher_manage_quizzes') }}" class="rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-100">Manage Quizzes</a>
+        <a href="{{ url_for('teacher_bp.teacher_question_bank') }}" class="rounded-xl border border-violet-200 bg-violet-50 px-5 py-2.5 text-sm font-semibold text-violet-700 hover:bg-violet-100">Question Bank</a>
+      </div>
+    </form>
+  </div>
+
+  <div class="space-y-4">
+    <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+      <h3 class="text-base font-semibold text-slate-900">Live Preview</h3>
+      <p class="mt-1 text-xs text-slate-500">This is how your quiz setup currently looks.</p>
+      <div class="mt-4 space-y-3 text-sm">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Title</p>
+          <p id="preview-title" class="mt-1 font-semibold text-slate-900">Untitled Quiz</p>
+        </div>
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Subject</p>
+          <p id="preview-subject" class="mt-1 text-slate-800">Not set</p>
+        </div>
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Semester</p>
+          <p id="preview-semester" class="mt-1 text-slate-800">Not set</p>
+        </div>
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <div class="rounded-lg bg-slate-100 p-2">
+            <p class="text-xs text-slate-500">Type</p>
+            <p id="preview-type" class="font-semibold text-slate-900">Academic</p>
+          </div>
+          <div class="rounded-lg bg-slate-100 p-2">
+            <p class="text-xs text-slate-500">Time</p>
+            <p id="preview-time" class="font-semibold text-slate-900">No limit</p>
+          </div>
+          <div class="rounded-lg bg-slate-100 p-2 col-span-2">
+            <p class="text-xs text-slate-500">Total Marks</p>
+            <p id="preview-marks" class="font-semibold text-slate-900">0</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rounded-2xl border border-blue-100 bg-blue-50 p-5 shadow-sm">
+      <h3 class="text-base font-semibold text-blue-900">Quick Tips</h3>
+      <ul class="mt-2 space-y-1 text-xs text-blue-800">
+        <li>Use a unique title for each assessment.</li>
+        <li>Set time and marks before adding questions.</li>
+        <li>Add 5 to 10 questions for a better first draft.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script>
+  const byId = (id) => document.getElementById(id);
+  const fields = {
+    title: byId('quiz-title'),
+    subject: byId('quiz-subject'),
+    semester: byId('quiz-semester'),
+    type: byId('quiz-type'),
+    time: byId('quiz-time'),
+    marks: byId('quiz-marks')
+  };
+
+  const previews = {
+    title: byId('preview-title'),
+    subject: byId('preview-subject'),
+    semester: byId('preview-semester'),
+    type: byId('preview-type'),
+    time: byId('preview-time'),
+    marks: byId('preview-marks')
+  };
+
+  function updatePreview() {
+    previews.title.textContent = fields.title.value.trim() || 'Untitled Quiz';
+    previews.subject.textContent = fields.subject.value.trim() || 'Not set';
+    previews.semester.textContent = fields.semester.value.trim() || 'Not set';
+    previews.type.textContent = fields.type.value || 'Academic';
+    previews.time.textContent = fields.time.value ? `${fields.time.value} min` : 'No limit';
+    previews.marks.textContent = fields.marks.value || '0';
+  }
+
+  Object.values(fields).forEach((el) => {
+    if (el) {
+      el.addEventListener('input', updatePreview);
+      el.addEventListener('change', updatePreview);
+    }
+  });
+
+  document.querySelectorAll('button[data-time]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      fields.time.value = btn.dataset.time;
+      updatePreview();
+    });
+  });
+
+  document.querySelectorAll('button[data-marks]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      fields.marks.value = btn.dataset.marks;
+      updatePreview();
+    });
+  });
+
+  const questionList = document.getElementById('question-builder-list');
+  const addQuestionBtn = document.getElementById('add-question-block');
+
+  function refreshQuestionLabels() {
+    const blocks = questionList.querySelectorAll('.question-block');
+    blocks.forEach((block, idx) => {
+      const label = block.querySelector('.question-number');
+      const removeBtn = block.querySelector('.remove-question');
+      if (label) {
+        label.textContent = `Question ${idx + 1}`;
+      }
+      if (removeBtn) {
+        if (blocks.length > 1) {
+          removeBtn.classList.remove('hidden');
+        } else {
+          removeBtn.classList.add('hidden');
+        }
+      }
+    });
+  }
+
+  function syncCorrectOptionsForBlock(block) {
+    const checks = Array.from(block.querySelectorAll('.correct-choice:checked'));
+    const hidden = block.querySelector('.correct-options-hidden');
+    if (!hidden) return;
+    const vals = checks.map((x) => x.value).sort();
+    hidden.value = vals.length ? vals.join(',') : '1';
+  }
+
+  if (addQuestionBtn && questionList) {
+    addQuestionBtn.addEventListener('click', () => {
+      const firstBlock = questionList.querySelector('.question-block');
+      if (!firstBlock) return;
+      const clone = firstBlock.cloneNode(true);
+      clone.querySelectorAll('textarea, input').forEach((el) => {
+        if (el.name === 'question_marks[]') {
+          el.value = '1';
+        } else {
+          el.value = '';
+        }
+      });
+      clone.querySelectorAll('select').forEach((el) => {
+        el.value = '1';
+      });
+      clone.querySelectorAll('.correct-choice').forEach((el) => {
+        el.checked = false;
+      });
+      const hidden = clone.querySelector('.correct-options-hidden');
+      if (hidden) hidden.value = '1';
+      questionList.appendChild(clone);
+      refreshQuestionLabels();
+    });
+
+    questionList.addEventListener('click', (event) => {
+      const btn = event.target.closest('.remove-question');
+      if (!btn) return;
+      const block = btn.closest('.question-block');
+      if (!block) return;
+      if (questionList.querySelectorAll('.question-block').length <= 1) return;
+      block.remove();
+      refreshQuestionLabels();
+    });
+
+    questionList.addEventListener('change', (event) => {
+      if (!event.target.classList.contains('correct-choice')) return;
+      const block = event.target.closest('.question-block');
+      if (!block) return;
+      syncCorrectOptionsForBlock(block);
+    });
+  }
+
+  refreshQuestionLabels();
+  if (questionList) {
+    questionList.querySelectorAll('.question-block').forEach((block) => {
+      const first = block.querySelector('.correct-choice[value="1"]');
+      if (first) first.checked = true;
+      syncCorrectOptionsForBlock(block);
+    });
+  }
+  updatePreview();
+</script>
+{% endblock %}

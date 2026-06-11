@@ -1,0 +1,58 @@
+{% set title = "Quiz Attempts" %}
+{% extends "teacher/layout.html" %}
+
+{% block content %}
+<div class="max-w-5xl mx-auto mt-10 bg-white p-8 rounded-2xl shadow-lg border">
+
+  
+  <h2 class="text-3xl font-bold text-blue-600 mb-6">📄 Student Attempts</h2>
+
+  
+  <div class="overflow-x-auto">
+    <table class="min-w-full text-left border rounded-lg overflow-hidden">
+      <thead class="bg-blue-100 text-slate-700 text-sm">
+        <tr>
+          <th class="px-4 py-3">Student</th>
+          <th class="px-4 py-3">Score</th>
+          <th class="px-4 py-3">Status</th>
+          <th class="px-4 py-3">Date / Start Time</th>
+          <th class="px-4 py-3">Action</th>
+        </tr>
+      </thead>
+
+      <tbody class="divide-y">
+        {% for a in attempts %}
+        <tr class="hover:bg-blue-50 border-b">
+          <td class="px-4 py-3">{{ a.student_name }}</td>
+          <td class="px-4 py-3">{{ a.score if a.score is not none else 'Pending Review' }}</td>
+          <td class="px-4 py-3">
+            {% if a.score is not none %}
+            <span class="rounded bg-emerald-100 px-2 py-1 text-xs text-emerald-700">Result Published</span>
+            {% else %}
+            <span class="rounded bg-amber-100 px-2 py-1 text-xs text-amber-700">Pending Teacher Review</span>
+            {% endif %}
+          </td>
+          <td class="px-4 py-3">{{ a.start_time if a.start_time else a.taken_on }}</td>
+          <td class="px-4 py-3">
+            <a href="{{ url_for('teacher_bp.teacher_evaluate_attempt', attempt_id=a.attempt_id) }}" class="text-blue-600 hover:underline">
+              {% if a.score is not none %}Update Result{% else %}Evaluate & Publish{% endif %}
+            </a>
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="5" class="p-6 text-center text-slate-500">
+            No attempts recorded yet.
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+</div>
+{% endblock %}
+
+
+
+

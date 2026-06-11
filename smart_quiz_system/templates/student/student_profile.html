@@ -1,0 +1,72 @@
+{% extends "student/layout.html" %}
+{% block title %}👤 My Profile{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto px-6 py-8">
+
+    <h1 class="text-2xl font-bold text-slate-800 mb-6">👤 My Profile</h1>
+
+    <div class="bg-white rounded-xl shadow p-6 border">
+
+        <div class="flex items-center gap-6">
+            <img src="{{ url_for('static', filename='img/user.png') }}" 
+                 class="w-20 h-20 rounded-full border" alt="Profile">
+
+            <div>
+                <h2 class="text-xl font-bold">{{ user.fullname }}</h2>
+                <p class="text-slate-600">{{ user.email }}</p>
+                <p class="text-slate-500 text-sm">
+                    Department: {{ user.department or 'N/A' }} |
+                    Section: {{ user.section or 'N/A' }}
+                </p>
+            </div>
+        </div>
+
+        <div class="mt-6 flex gap-4">
+            <a href="{{ url_for('student_bp.student_edit_profile') }}"
+               class="px-4 py-2 bg-blue-600 text-white rounded-lg">
+                ✏ Edit Profile
+            </a>
+
+            <a href="{{ url_for('student_bp.student_change_password') }}"
+               class="px-4 py-2 bg-slate-700 text-white rounded-lg">
+                🔐 Change Password
+            </a>
+        </div>
+
+    </div>
+
+</div>
+{% endblock %}
+
+
+<!-- <!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>My Profile</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 p-6">
+<div class="max-w-xl mx-auto bg-white p-8 rounded-2xl shadow-xl">
+
+    <h2 class="text-3xl font-bold text-blue-700 mb-6">My Profile</h2>
+
+    <div class="space-y-3 text-gray-700">
+        <p><strong>Name:</strong> {{ user.fullname }}</p>
+        <p><strong>Email:</strong> {{ user.email }}</p>
+        <p><strong>Department:</strong> {{ user.department }}</p>
+        <p><strong>Section:</strong> {{ user.section }}</p>
+        <p><strong>Role:</strong> {{ user.role }}</p>
+    </div>
+
+    <a href="/student/change-password" 
+       class="mt-6 block text-center py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+        Change Password
+    </a>
+
+</div>
+</body>
+</html> -->
+

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>{{ title if title else "Teacher | Smart Quiz System" }}</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="antialiased bg-slate-50 text-slate-900">
+  <div class="min-h-screen flex">
+    <aside class="w-72 bg-white border-r border-slate-200 shadow-sm flex flex-col">
+      <div class="px-6 py-5">
+        <a href="{{ url_for('teacher_bp.teacher_dashboard') }}" class="flex items-center gap-3">
+          <div class="h-10 w-10 rounded-md bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center text-white text-sm font-bold">T</div>
+          <div>
+            <div class="text-lg font-bold">Smart Quiz</div>
+            <div class="text-xs text-slate-500">Teacher Panel</div>
+          </div>
+        </a>
+      </div>
+
+      <nav class="mt-6 px-4 space-y-2">
+        <a href="{{ url_for('teacher_bp.teacher_dashboard') }}" class="block px-3 py-2 rounded-lg hover:bg-slate-100">Dashboard</a>
+        <a href="{{ url_for('teacher_bp.teacher_profile') }}" class="block px-3 py-2 rounded-lg hover:bg-slate-100">Profile</a>
+        <a href="{{ url_for('teacher_bp.teacher_create_quiz') }}" class="block px-3 py-2 rounded-lg hover:bg-slate-100">Create Quiz</a>
+        <a href="{{ url_for('teacher_bp.teacher_manage_quizzes') }}" class="block px-3 py-2 rounded-lg hover:bg-slate-100">Manage Quizzes</a>
+        <a href="{{ url_for('teacher_bp.teacher_recheck_requests') }}" class="block px-3 py-2 rounded-lg hover:bg-slate-100">Recheck Requests</a>
+        <a href="{{ url_for('teacher_bp.teacher_question_bank') }}" class="block px-3 py-2 rounded-lg hover:bg-slate-100">Question Bank</a>
+        <a href="{{ url_for('teacher_bp.teacher_contact_admin') }}" class="block px-3 py-2 rounded-lg hover:bg-slate-100">Contact Admin</a>
+        <a href="{{ url_for('teacher_bp.teacher_change_password') }}" class="block px-3 py-2 rounded-lg hover:bg-slate-100">Change Password</a>
+        <a href="{{ url_for('teacher_bp.teacher_quiz_results') }}" class="block px-3 py-2 rounded-lg hover:bg-slate-100">Quiz Results</a>
+      </nav>
+
+      <div class="mt-auto px-4 py-6">
+        <a href="{{ url_for('auth_bp.logout') }}" class="block text-sm text-red-600 hover:underline">Logout</a>
+      </div>
+    </aside>
+
+    <main class="flex-1 min-h-screen flex flex-col">
+      <header class="border-b border-slate-200 bg-white">
+        <div class="h-1 w-full bg-gradient-to-r from-blue-600 via-indigo-500 to-cyan-400"></div>
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+          <div>
+            <h1 class="text-xl font-semibold">Hello, <span class="text-blue-600">{{ session.get('name') }}</span></h1>
+            <p class="text-sm text-slate-500">{{ header_subtitle if header_subtitle else "Manage quizzes and student performance." }}</p>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <a href="{{ url_for('teacher_bp.teacher_profile') }}" class="px-3 py-2 bg-slate-100 rounded-md hover:bg-slate-200">My Profile</a>
+            <a href="{{ url_for('teacher_bp.teacher_create_quiz') }}" class="px-3 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700">Create Quiz</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="max-w-7xl mx-auto px-6 py-8 flex-1 w-full">
+        {% block content %}{% endblock %}
+      </section>
+
+      <footer class="border-t border-slate-200 bg-white">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between text-xs text-slate-500">
+          <p>Smart Quiz Teacher Panel</p>
+          <p>Build, manage, and publish quizzes.</p>
+        </div>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
+
+

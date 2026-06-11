@@ -1,0 +1,55 @@
+{% set title = "My Profile" %}
+{% set header_subtitle = "Review and manage your account details." %}
+{% extends "teacher/layout.html" %}
+
+{% block content %}
+<div class="mx-auto max-w-4xl">
+  <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-cyan-700 via-blue-700 to-indigo-700 p-8 text-white shadow-lg">
+    <div class="absolute -right-8 -top-10 h-36 w-36 rounded-full bg-white/20 blur-2xl"></div>
+    <div class="absolute -left-8 -bottom-10 h-36 w-36 rounded-full bg-black/10 blur-2xl"></div>
+    <div class="relative flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+      <div class="flex items-center gap-4">
+        <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-white/20 text-xl font-bold">
+          {{ (user.fullname[0] if user.fullname else "T")|upper }}
+        </div>
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-white/80">Teacher Profile</p>
+          <h2 class="mt-1 text-2xl font-bold">{{ user.fullname }}</h2>
+          <p class="text-sm text-white/85">{{ user.email }}</p>
+        </div>
+      </div>
+      <a href="{{ url_for('teacher_bp.teacher_edit_profile') }}" class="inline-flex items-center justify-center rounded-xl bg-white px-5 py-2.5 text-sm font-semibold text-blue-700 transition hover:bg-cyan-50">
+        Edit Profile
+      </a>
+    </div>
+  </div>
+
+  <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+    <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+      <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Full Name</p>
+      <p class="mt-2 text-lg font-semibold text-slate-900">{{ user.fullname }}</p>
+    </div>
+    <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+      <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Email Address</p>
+      <p class="mt-2 text-lg font-semibold text-slate-900 break-all">{{ user.email }}</p>
+    </div>
+    <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+      <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Department</p>
+      <p class="mt-2 text-lg font-semibold text-slate-900">{{ user.department if user.department else "Not set" }}</p>
+    </div>
+    <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+      <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Section</p>
+      <p class="mt-2 text-lg font-semibold text-slate-900">{{ user.section if user.section else "Not set" }}</p>
+    </div>
+  </div>
+
+  <div class="mt-6 flex flex-wrap gap-3">
+    <a href="{{ url_for('teacher_bp.teacher_edit_profile') }}" class="rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700">
+      Update Details
+    </a>
+    <a href="{{ url_for('teacher_bp.teacher_change_password') }}" class="rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-100">
+      Change Password
+    </a>
+  </div>
+</div>
+{% endblock %}

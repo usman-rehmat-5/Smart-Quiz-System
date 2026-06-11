@@ -1,0 +1,51 @@
+{% extends "teacher/layout.html" %}
+{% set title = "Student Attempts" %}
+
+{% block content %}
+<div class="min-h-screen flex">
+
+  
+
+  <main class="flex-1 px-6 py-8">
+
+    <header class="mb-6">
+      <h2 class="text-2xl font-semibold text-blue-600">📄 Student Attempts</h2>
+      <p class="text-sm text-slate-500">Overview of all student attempts on your quizzes.</p>
+    </header>
+
+    <div class="bg-white p-6 rounded-2xl border shadow-sm">
+      <table class="min-w-full text-left">
+        <thead class="border-b text-slate-500 text-sm">
+          <tr>
+            <th class="p-3">Student</th>
+            <th class="p-3">Quiz</th>
+            <th class="p-3">Score</th>
+            <th class="p-3">Date</th>
+            <th class="p-3 text-center">View</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y">
+          {% for a in attempts %}
+          <tr class="hover:bg-slate-50">
+            <td class="p-3">{{ a.student_name }}</td>
+            <td class="p-3 font-medium">{{ a.quiz_title }}</td>
+            <td class="p-3">{{ a.score }}</td>
+            <td class="p-3">{{ a.taken_on }}</td>
+            <td class="p-3 text-center">
+              <a href="{{ url_for('teacher_bp.view_quiz_result', attempt_id=a.attempt_id) }}" class="text-blue-600 hover:underline">🔍 View</a>
+            </td>
+          </tr>
+          {% else %}
+          <tr>
+            <td colspan="5" class="p-6 text-center text-slate-500">No attempts yet.</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+  </main>
+</div>
+{% endblock %}
+
+

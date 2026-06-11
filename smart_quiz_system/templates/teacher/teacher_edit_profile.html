@@ -1,0 +1,52 @@
+{% set title = "Edit Profile" %}
+{% set header_subtitle = "Update your personal details." %}
+{% extends "teacher/layout.html" %}
+
+{% block content %}
+<div class="mx-auto max-w-3xl">
+  <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-cyan-700 via-blue-700 to-indigo-700 p-7 text-white shadow-lg">
+    <div class="absolute -right-8 -top-8 h-28 w-28 rounded-full bg-white/20 blur-2xl"></div>
+    <div class="absolute -left-8 -bottom-8 h-28 w-28 rounded-full bg-black/10 blur-2xl"></div>
+    <div class="relative">
+      <p class="text-xs font-semibold uppercase tracking-[0.18em] text-white/80">Account Settings</p>
+      <h2 class="mt-2 text-2xl font-bold">Edit Your Profile</h2>
+      <p class="mt-1 text-sm text-white/85">Keep your account information accurate and up to date.</p>
+    </div>
+  </div>
+
+  <form action="" method="POST" class="mt-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-5">
+    <div>
+      <label for="fullname" class="mb-1 block text-sm font-semibold text-slate-700">Full Name</label>
+      <input
+        id="fullname"
+        type="text"
+        name="fullname"
+        value="{{ user.fullname }}"
+        class="w-full rounded-xl border border-slate-300 px-4 py-3 text-slate-900 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+        required
+      >
+    </div>
+
+    <div>
+      <label for="email" class="mb-1 block text-sm font-semibold text-slate-700">Email</label>
+      <input
+        id="email"
+        type="email"
+        name="email"
+        value="{{ user.email }}"
+        class="w-full rounded-xl border border-slate-300 px-4 py-3 text-slate-900 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+        required
+      >
+    </div>
+
+    <div class="flex flex-wrap gap-3 pt-1">
+      <button type="submit" class="rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700">
+        Save Changes
+      </button>
+      <a href="{{ url_for('teacher_bp.teacher_profile') }}" class="rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-100">
+        Cancel
+      </a>
+    </div>
+  </form>
+</div>
+{% endblock %}

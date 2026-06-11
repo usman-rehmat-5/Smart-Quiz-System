@@ -1,0 +1,46 @@
+{% set title = "Login Logs" %}
+{% extends "admin/layout.html" %}
+
+{% block content %}
+<header class="mb-6">
+    <h1 class="text-xl font-semibold text-blue-600">📜 Login Logs</h1>
+    <p class="text-sm text-slate-500">User login history & IP addresses</p>
+</header>
+
+<section class="bg-white p-6 rounded-2xl border shadow-sm max-w-6xl">
+
+    <table class="w-full border text-left">
+        <thead class="bg-blue-600 text-white">
+            <tr>
+                <th class="p-3">User</th>
+                <th class="p-3">Role</th>
+                <th class="p-3">IP</th>
+                <th class="p-3">Login Time</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for log in logs %}
+            <tr class="border-b hover:bg-slate-50">
+                <td class="p-3">{{ log.username or log.name }}</td>
+                <td class="p-3">{{ log.role }}</td>
+                <td class="p-3">{{ log.ip }}</td>
+                <td class="p-3">{{ log.time or log.login_time }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="4" class="p-4 text-center text-slate-500">
+                    No login logs found.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</section>
+{% endblock %}
+
+
+
+
+

@@ -1,0 +1,79 @@
+{% extends "admin/layout.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<section class="relative overflow-hidden rounded-3xl border border-slate-200 bg-gradient-to-r from-blue-700 via-blue-600 to-cyan-500 p-6 text-white shadow-sm mb-6">
+    <div class="absolute -right-12 -top-12 h-40 w-40 rounded-full bg-white/10"></div>
+    <div class="absolute -left-10 -bottom-14 h-44 w-44 rounded-full bg-white/10"></div>
+    <div class="relative">
+        <p class="text-xs uppercase tracking-[0.2em] text-blue-100 mb-2">Administration</p>
+        <h1 class="text-3xl font-semibold">Smart Quiz Control Center</h1>
+        <p class="text-sm text-blue-100 mt-2">Monitor users, quizzes, and platform activity from one place.</p>
+    </div>
+</section>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+  <div class="space-y-2 mb-6">
+    {% for category, message in messages %}
+    <div class="px-4 py-2 rounded-lg text-sm border {% if category == 'error' %}bg-rose-50 text-rose-700 border-rose-200{% else %}bg-emerald-50 text-emerald-700 border-emerald-200{% endif %}">
+      {{ message }}
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+{% endwith %}
+
+<section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 mb-6">
+    <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+        <div class="h-1.5 w-14 rounded-full bg-blue-600 mb-4"></div>
+        <p class="text-sm text-slate-500">Total Students</p>
+        <h2 class="text-3xl font-bold text-slate-900 mt-1">{{ total_students }}</h2>
+    </article>
+    <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+        <div class="h-1.5 w-14 rounded-full bg-cyan-500 mb-4"></div>
+        <p class="text-sm text-slate-500">Total Teachers</p>
+        <h2 class="text-3xl font-bold text-slate-900 mt-1">{{ total_teachers }}</h2>
+    </article>
+    <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+        <div class="h-1.5 w-14 rounded-full bg-indigo-500 mb-4"></div>
+        <p class="text-sm text-slate-500">Total Quizzes</p>
+        <h2 class="text-3xl font-bold text-slate-900 mt-1">{{ total_quizzes }}</h2>
+    </article>
+    <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+        <div class="h-1.5 w-14 rounded-full bg-emerald-500 mb-4"></div>
+        <p class="text-sm text-slate-500">Total Attempts</p>
+        <h2 class="text-3xl font-bold text-slate-900 mt-1">{{ total_attempts }}</h2>
+    </article>
+</section>
+
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+    <a href="{{ url_for('admin_bp.users') }}" class="group bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition">
+        <div class="flex items-start justify-between">
+            <h3 class="text-lg font-semibold text-slate-800">Manage Users</h3>
+            <span class="text-blue-600 group-hover:translate-x-1 transition">-></span>
+        </div>
+        <p class="text-sm text-slate-500 mt-2">Add teachers/students and control account access status.</p>
+    </a>
+
+    <a href="{{ url_for('admin_bp.departments') }}" class="group bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition">
+        <div class="flex items-start justify-between">
+            <h3 class="text-lg font-semibold text-slate-800">Departments</h3>
+            <span class="text-blue-600 group-hover:translate-x-1 transition">-></span>
+        </div>
+        <p class="text-sm text-slate-500 mt-2">Organize departments and keep academic structure up to date.</p>
+    </a>
+
+    <a href="{{ url_for('admin_bp.reports') }}" class="group bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition">
+        <div class="flex items-start justify-between">
+            <h3 class="text-lg font-semibold text-slate-800">Reports</h3>
+            <span class="text-blue-600 group-hover:translate-x-1 transition">-></span>
+        </div>
+        <p class="text-sm text-slate-500 mt-2">Track pass/fail trends, attempts, and suspicious behavior logs.</p>
+    </a>
+</section>
+{% endblock %}
+
+
+

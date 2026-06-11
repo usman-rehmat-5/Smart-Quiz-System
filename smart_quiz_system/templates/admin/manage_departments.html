@@ -1,0 +1,43 @@
+{% extends "admin/layout.html" %}
+{% block title %}Departments{% endblock %}
+
+{% block content %}
+<header class="mb-6">
+  <h1 class="text-2xl font-semibold text-blue-700">Manage Departments</h1>
+  <p class="text-sm text-slate-500">Add and remove departments</p>
+</header>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+  <div class="space-y-2 mb-6">
+    {% for category, message in messages %}
+    <div class="px-4 py-2 rounded-lg text-sm border {% if category == 'error' %}bg-rose-50 text-rose-700 border-rose-200{% else %}bg-emerald-50 text-emerald-700 border-emerald-200{% endif %}">
+      {{ message }}
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+{% endwith %}
+
+<section class="space-y-6 max-w-4xl">
+  <div class="bg-white p-6 rounded-2xl border shadow-sm">
+    <h2 class="text-lg font-semibold text-slate-800 mb-3">Add Department</h2>
+    <form method="POST" action="{{ url_for('admin_bp.add_department') }}" class="flex gap-3">
+      <input type="text" name="name" required class="flex-1 px-4 py-2 border rounded-xl" placeholder="Department name">
+      <button class="px-4 py-2 bg-blue-600 text-white rounded-xl hover:bg-blue-700">Add</button>
+    </form>
+  </div>
+
+  <div class="bg-white p-6 rounded-2xl border shadow-sm space-y-3">
+    {% for d in departments %}
+    <div class="flex items-center justify-between border rounded-xl p-4 bg-slate-50">
+      <span class="font-medium">{{ d.name }}</span>
+      <a href="{{ url_for('admin_bp.delete_department_compat', dept_id=d.id) }}" class="text-sm text-rose-600 hover:underline">Delete</a>
+    </div>
+    {% else %}
+    <p class="text-slate-500">No departments available.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
+

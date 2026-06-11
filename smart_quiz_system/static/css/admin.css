@@ -1,0 +1,19 @@
+/* Admin Panel Custom Styling */
+
+.admin-header {
+    background: #0d47a1;
+    color: white;
+}
+
+.admin-card {
+    background: #f0f9ff;               /* Modern light-blue background */
+    border: 1px solid #90caf9;         /* Soft blue border */
+    border-left: 4px solid #0284c7;    /* Accent blue bar */
+    border-radius: 12px;
+    padding: 16px;
+}
+
+.admin-title {
+    color: #0369a1;
+    font-weight: 700;
+}

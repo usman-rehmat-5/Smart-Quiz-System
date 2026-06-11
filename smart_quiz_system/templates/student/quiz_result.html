@@ -1,0 +1,47 @@
+{% set title = "Quiz Result" %}
+{% extends "student/layout.html" %}
+
+{% block content %}
+{% set percent = ((score / total) * 100) if total else 0 %}
+
+<div class="max-w-3xl mx-auto">
+  <div class="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+    <div class="text-center">
+      <h1 class="text-3xl font-bold text-slate-900">Quiz Result</h1>
+      <p class="mt-2 text-slate-500">Your performance summary</p>
+    </div>
+
+    <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
+      <div class="rounded-xl border border-blue-100 bg-blue-50 p-5 text-center">
+        <p class="text-3xl font-bold text-blue-700">{{ score }}</p>
+        <p class="mt-1 text-sm text-slate-600">Score</p>
+      </div>
+      <div class="rounded-xl border border-slate-200 bg-slate-50 p-5 text-center">
+        <p class="text-3xl font-bold text-slate-800">{{ total }}</p>
+        <p class="mt-1 text-sm text-slate-600">Total Marks</p>
+      </div>
+      <div class="rounded-xl border p-5 text-center {% if percent >= 50 %}border-emerald-200 bg-emerald-50{% else %}border-rose-200 bg-rose-50{% endif %}">
+        <p class="text-3xl font-bold {% if percent >= 50 %}text-emerald-700{% else %}text-rose-700{% endif %}">{{ percent|round(2) }}%</p>
+        <p class="mt-1 text-sm text-slate-600">Percentage</p>
+      </div>
+    </div>
+
+    <div class="mt-6 rounded-xl border p-4 text-center {% if percent >= 50 %}border-emerald-200 bg-emerald-50 text-emerald-700{% else %}border-rose-200 bg-rose-50 text-rose-700{% endif %}">
+      {% if percent >= 50 %}
+      <p class="text-lg font-semibold">You Passed</p>
+      {% else %}
+      <p class="text-lg font-semibold">You Failed</p>
+      {% endif %}
+    </div>
+
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <a href="{{ url_for('student_bp.student_dashboard') }}" class="rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700">
+        Back to Dashboard
+      </a>
+      <a href="{{ url_for('student_bp.results') }}" class="rounded-lg bg-slate-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-slate-800">
+        View All Results
+      </a>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,12 @@
+.teacher-card {
+    background: #eff6ff;                /* Soft blue background */
+    border: 1px solid #42a5f5;          /* Light blue border */
+    border-left: 4px solid #3b82f6;     /* Dark blue accent */
+    border-radius: 12px;
+    padding: 16px;
+}
+
+.teacher-title {
+    color: #1d4ed8;
+    font-weight: 600;
+}
